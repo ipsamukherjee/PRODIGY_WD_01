@@ -1,0 +1,262 @@
+/* ================== RESET ================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #fdf8f6;
+    overflow-x: hidden;
+}
+
+/* ===== LUXURY HEADINGS ===== */
+.lux-heading, .lux-title {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+    color: #2c2c2c;
+}
+
+.lux-title {
+    font-size: 70px;
+    font-weight: 700;
+}
+
+.lux-heading {
+    font-size: 46px;
+    font-weight: 600;
+}
+
+/* ================== FLOATING BLOBS ================== */
+.blob {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    filter: blur(110px);
+    opacity: 0.45;
+    z-index: -2;
+    animation: floatBlob 12s infinite ease-in-out;
+}
+
+.blob1 {
+    background: #ffb3c6;
+    top: -50px;
+    left: -80px;
+}
+.blob2 {
+    background: #c3bef0;
+    bottom: 20%;
+    right: -60px;
+}
+.blob3 {
+    background: #fbd6e3;
+    top: 50%;
+    right: 20%;
+}
+
+@keyframes floatBlob {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(80px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ================== NAVBAR ================== */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+
+    transition: 0.3s ease;
+    z-index: 1000;
+}
+
+nav.scrolled {
+    padding: 10px 40px;
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #222;
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 500;
+    color: #222;
+
+    position: relative;
+    transition: 0.3s ease;
+}
+
+/* pastel underline */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    height: 3px;
+    width: 0%;
+    background: #ff8db4;
+    transition: width 0.3s ease;
+    border-radius: 10px;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ================== HERO SECTION ================== */
+.hero {
+    height: 105vh;
+
+    background: linear-gradient(135deg, #ffe6f0, #e7d9ff, #fff1e6);
+    background-size: 300% 300%;
+    animation: gradientMove 14s ease infinite;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 20px;
+}
+
+@keyframes gradientMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero p {
+    margin-top: 18px;
+    font-size: 22px;
+    max-width: 700px;
+    color: #4c4c4c;
+    opacity: 0;
+    animation: fadeUp 1.3s ease forwards 0.4s;
+}
+
+.hero-btn {
+    margin-top: 35px;
+    padding: 16px 40px;
+    font-size: 18px;
+    border: none;
+
+    border-radius: 14px;
+    background: #ffffffc9;
+    backdrop-filter: blur(10px);
+
+    color: #333;
+    font-weight: 600;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.hero-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ================== ABOUT US SECTION ================== */
+.about {
+    background: linear-gradient(135deg, #ffecf2, #e8e0ff, #ffe9d6);
+    background-size: 200% 200%;
+    animation: gradientMove 10s infinite ease-in-out;
+
+    border-radius: 40px;
+    margin: 60px 40px;
+    padding: 100px 50px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.about p {
+    font-size: 20px;
+    color: #444;
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* ================== PINTEREST GRID ================== */
+.features-grid {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 20px;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+
+    border: 1px solid rgba(255, 150, 190, 0.4);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+
+    transition: 0.35s ease;
+}
+
+/* tilt + elevate */
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    background: #fff6fa;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+
+/* ================== SCROLL ANIMATION ================== */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 768px) {
+    .lux-title { font-size: 45px; }
+    .hero p { font-size: 16px; }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+}
